@@ -1,0 +1,4 @@
+# Keep local resume files (contain phone number) out of the public GitHub Pages repo
+resume/
+.DS_Store
+Thumbs.db
