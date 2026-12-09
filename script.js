@@ -2,15 +2,16 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. Scroll Reveal (safe for initial viewport & tall screens)
+     1. Scroll Reveal (only below-the-fold items start hidden; zero FOIC)
      ------------------------------------------------------------------------ */
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !prefersReduced) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            entry.target.classList.remove('reveal--pending');
             io.unobserve(entry.target);
           }
         });
@@ -19,14 +20,11 @@
     );
     reveals.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.98) {
-        el.classList.add('is-visible');
-      } else {
+      if (rect.top >= window.innerHeight * 0.98) {
+        el.classList.add('reveal--pending');
         io.observe(el);
       }
     });
-  } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
   /* ------------------------------------------------------------------------
@@ -48,7 +46,34 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Interactive RAG Benchmark Showcase
+     3. Showcase Stage View Switchers (RAG & YOLO)
+     ------------------------------------------------------------------------ */
+  function initViewTabs(btnAttr, panelAttr) {
+    const btns = document.querySelectorAll(`[${btnAttr}]`);
+    const panels = document.querySelectorAll(`[${panelAttr}]`);
+    if (!btns.length || !panels.length) return;
+
+    function select(key) {
+      btns.forEach((btn) => {
+        const active = btn.getAttribute(btnAttr) === key;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute(panelAttr) !== key;
+      });
+    }
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => select(btn.getAttribute(btnAttr)));
+    });
+  }
+
+  initViewTabs('data-rag-view', 'data-rag-panel');
+  initViewTabs('data-yolo-view', 'data-yolo-panel');
+
+  /* ------------------------------------------------------------------------
+     4. Interactive RAG 71-Question Benchmark
      ------------------------------------------------------------------------ */
   const ragData = {
     norag: {
@@ -76,7 +101,7 @@
       latency: '3.23 s',
       refusal: '严格拒答',
       cite: '文件 + chunk_id',
-      note: '要求输出“结论 + 分点依据 + 来源”，声明片段不作指令执行；内置双层容错降级与指针原子切换。'
+      note: '要求输出“结论 + 分点依据 + 来源”，声明片段不作指令执行；内置双层容错降级与时间戳指针原子切换。'
     }
   };
 
@@ -115,7 +140,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Interactive YOLO26 Comparison Showcase
+     5. Interactive YOLO26 Baseline vs HWD Comparison
      ------------------------------------------------------------------------ */
   const yoloData = {
     base: {
@@ -159,51 +184,77 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. Project Detail Sheet Modal (STAR details on demand)
+     6. Honors Category Filter
+     ------------------------------------------------------------------------ */
+  const honorBtns = document.querySelectorAll('[data-honor-filter]');
+  const honorItems = document.querySelectorAll('#honors-list li');
+
+  function filterHonors(cat) {
+    honorBtns.forEach((btn) => {
+      const active = btn.dataset.honorFilter === cat;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    let lastVisible = null;
+    honorItems.forEach((li) => {
+      li.classList.remove('is-last-visible');
+      const show = cat === 'all' || li.dataset.cat === cat;
+      li.hidden = !show;
+      if (show) lastVisible = li;
+    });
+    if (lastVisible) lastVisible.classList.add('is-last-visible');
+  }
+
+  honorBtns.forEach((btn) => {
+    btn.addEventListener('click', () => filterHonors(btn.dataset.honorFilter));
+  });
+
+  /* ------------------------------------------------------------------------
+     7. Project Detail Sheet Modal (Structured Chinese labels, no S/T/A/R)
      ------------------------------------------------------------------------ */
   const projectDetails = {
     rag: {
-      meta: '《自然语言处理》课程设计 · 个人独立完成 · 2026.06',
-      title: '本地知识库 RAG 问答与对照评测系统',
+      meta: '自然语言处理实践 · 个人独立完成 · 2026.06',
+      title: 'RAG 智能增强检索应用',
       chips: ['Python', 'LangChain', 'ChromaDB', 'Ollama · qwen3:0.6b', 'nomic-embed-text', 'Streamlit'],
-      star: [
-        ['S · 情境', '课程要求围绕 NLP 任务完成从环境搭建到实验评测的全过程；小参数本地模型直接回答专业文档问题时容易知识缺失与编造。'],
-        ['T · 任务', '实现一个可在普通 Windows 笔记本离线运行的文档问答系统，并通过对照实验验证 RAG 与 Prompt 优化的实际效果。'],
-        ['A · 行动', '支持 MD/TXT/PDF/DOCX（含表格）及 Docsify 站点导入，按中文标点递归切片（500/80），重建时先写带时间戳新目录再切换指针。在向量检索（Top-K=8）外补充英文 token 与汉字二元组关键词匹配并去重，内置检索/生成双层降级。设计结构化引用与库外拒答 Prompt，构建 71 题评测集（61 库内 + 10 越界）并导出 Excel。'],
-        ['R · 结果', '三组规则评分均值 21.96 → 37.20 → 37.53（提升主要来自检索增强，Prompt 侧重改善格式与拒答），RAG 平均响应 3.23 s；编写 run.bat 实现环境检查、拉取模型、建库与启动一键复现。']
+      rows: [
+        ['背景', '面向专业技术文档问答场景，轻量化本地模型在无外部知识辅助时容易出现术语遗漏与事实编造。'],
+        ['目标', '搭建一套可在普通笔记本离线运行的文档问答与引用溯源系统，并通过对照评测量化检索与 Prompt 的实际增益。'],
+        ['实现', '支持 MD/TXT/PDF/DOCX（含表格）及 Docsify 站点导入，按中文标点递归切分（500/80），建库采用时间戳新目录加指针原子切换。在向量检索（Top-K=8）外补充英文 token 与汉字二元组关键词召回并去重，设计双层容错降级与结构化引用/库外拒答 Prompt。'],
+        ['成果', '完成 Streamlit 交互界面与 71 题对照评测（61 库内 + 10 越界），平均综合得分由 21.96 提升至 37.20（基础 RAG）与 37.53（优化 RAG），平均响应 3.23 s，支持一键启动复现。']
       ]
     },
     yolo: {
-      meta: '人工智能项目实战训练（30 学时）· 2026.05.03 – 05.05',
-      title: 'YOLO26 车辆检测训练与车流统计 Demo',
+      meta: '人工智能项目实战 · 30 学时考核结业 · 2026.05',
+      title: 'YOLO26 车流视觉分析系统',
       chips: ['Python', 'PyTorch', 'YOLO26', 'HWD', 'ONNX', 'EigenCAM', 'Gradio'],
-      star: [
-        ['S · 情境', '在为期 3 天的人工智能项目实战训练中，系统实践目标检测模型的训练、结构修改、可视化与部署演示。'],
-        ['T · 任务', '基于公开车辆数据集训练检测模型，尝试主干网络轻量化修改，并搭建可实时演示车流统计的交互界面。'],
-        ['A · 行动', '参照讲义将 HWD（Haar 小波下采样）模块注册到 Ultralytics，替换主干 P3/P4/P5 步长卷积；在趋动云 GPU 上基于 2,298 张公开车辆数据集训练 100 Epochs（末 10 轮关闭 Mosaic）并导出 ONNX（opset=12）。改写 EigenCAM 包装类绘制 P3/P4/P5 特征热力图；用 Gradio 实现视频/摄像头检测、类别与阈值过滤及按秒统计导出 Excel，修复 BGR/RGB 通道错位。'],
-        ['R · 结果', '参数量由 2.57M 降至 2.22M（-13.6%），计算量由 6.1 降至 5.0 GFLOPs（-18.0%）；跑通完整流程并考核合格结业。']
+      rows: [
+        ['背景', '围绕道路车辆检测与实时车流统计需求，系统实践目标检测模型的结构修改、训练导出与可视化交付。'],
+        ['目标', '在保持检测实用性的前提下压缩主干网络计算开销，并构建支持视频流分析与报表导出的交互界面。'],
+        ['实现', '将 HWD（Haar 小波下采样）模块注册到 Ultralytics 替换主干 P3/P4/P5 步长卷积；基于 2,298 张公开车辆数据集在云端 GPU 训练 100 Epochs（末 10 轮关闭 Mosaic）并导出 ONNX（opset=12）。改写 EigenCAM 包装类绘制特征热力图；用 Gradio 实现视频/摄像头检测、类别与阈值筛选及按秒统计导出 Excel，修复 BGR/RGB 通道错位。'],
+        ['成果', '参数量由 2.57M 降至 2.22M（-13.6%），计算量由 6.1 降至 5.0 GFLOPs（-18.0%），完整跑通训练、解释可视化与实时车流统计演示。']
       ]
     },
-    agent: {
-      meta: '个人学习项目 · 探索进行中',
-      title: 'AI Agent 与 LoRA 指令微调',
-      chips: ['Python', 'LangGraph', 'LLaMA-Factory', 'Qwen2.5'],
-      star: [
-        ['S · 情境', '完成 RAG 课程设计后，围绕“工具调用 Agent”与“轻量化微调”两条常见大模型应用路线展开自学。'],
-        ['T · 任务', '理解 ReAct Agent 的状态图工作流与 LoRA 指令微调的基础配置流程，为后续完整项目做准备。'],
-        ['A · 行动', '学习 LangGraph 状态图与工具调用机制并跟随官方示例搭建基础流程；学习 LLaMA-Factory 的数据格式与 LoRA 训练配置。'],
-        ['R · 进展', '目前处于学习探索阶段，尚未形成可评测的成品指标；下一步计划把已有 RAG 检索封装为 Agent 工具继续实践。']
+    harmony: {
+      meta: '跨端应用开发实践 · 华为鸿蒙高级认证 · 2026.07',
+      title: 'HarmonyOS 应用开发实践',
+      chips: ['TypeScript', 'ArkTS', 'ArkUI', 'DevEco Studio', 'HarmonyOS'],
+      rows: [
+        ['背景', '在 AI 与算法学习之外，拓展移动端与跨端工程能力，理解声明式 UI 与原生应用生命周期。'],
+        ['目标', '掌握 DevEco Studio 工程结构、ArkTS 语法与 ArkUI 组件布局，独立完成多页面应用开发并通过官方考核。'],
+        ['实现', '基于 ArkTS 与 ArkUI 独立完成 3 个核心页面的状态管理、组件布局与交互业务逻辑，完成模拟器联调与规范化代码整理。'],
+        ['成果', '顺利通过华为开发者学堂考核，依次取得 HarmonyOS 应用开发者初级认证与高级认证（2026.07 颁发）。']
       ]
     },
-    'c-sys': {
-      meta: '《程序设计》课程设计 · 个人独立完成 · 2024.01',
-      title: '英语成绩管理系统',
-      chips: ['C 语言', '单链表', '文件持久化', '多文件模块化'],
-      star: [
-        ['S · 情境', '大一课程设计要求使用 C 语言实现一个包含教师端和学生端的英语测试与成绩管理系统。'],
-        ['T · 任务', '独立完成需求拆解、数据结构设计、模块化编码、功能测试与说明文档编写。'],
-        ['A · 行动', '按“菜单交互 / 链表操作 / 文件读写”拆分源文件，使用单链表分别管理学生、题目与教师账号；实现判断题录入、自动评分、按姓名/分数/专业/班级查询、链表选择排序（升序/降序）及账号管理；启动加载 txt 文件、退出写回，删除操作增加二次确认。'],
-        ['R · 结果', '实现全部功能并通过课程验收，附操作演示视频与使用说明文档。']
+    cpp: {
+      meta: '数据结构与程序设计实践 · 个人独立完成',
+      title: '数据管理与高效排序系统',
+      chips: ['C / C++', '单链表', '归并排序', '选择排序', '文件持久化'],
+      rows: [
+        ['背景', '结合数据结构与程序设计课程实践，面向多角色成绩记录与批量数据查询排序场景展开底层编码训练。'],
+        ['目标', '不依赖外部数据库，独立设计清晰的链表存储结构、高效排序算法与持久化读写模块。'],
+        ['实现', '按菜单交互、链表操作、文件读写拆分多文件结构，分别管理学生、题目与教师账号；实现自动评分、多条件查询、链表选择排序与归并排序（分治合并），启动加载本地文件、退出写回并为删除操作增加二次确认。'],
+        ['成果', '完整通过课程功能验收，配套操作演示视频与使用说明文档，为后续算法竞赛与系统工程打下扎实基础。']
       ]
     }
   };
@@ -223,7 +274,7 @@
     sheetMeta.textContent = data.meta;
     sheetTitle.textContent = data.title;
     sheetChips.innerHTML = data.chips.map((c) => `<li>${c}</li>`).join('');
-    sheetStar.innerHTML = data.star
+    sheetStar.innerHTML = data.rows
       .map(
         ([k, v]) =>
           `<div class="sheet__star-row"><dt>${k}</dt><dd>${v}</dd></div>`
@@ -264,7 +315,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Copy Email Interaction
+     8. Copy Email Interaction
      ------------------------------------------------------------------------ */
   const copyBtn = document.getElementById('copy-email-btn');
   const copyStatus = document.getElementById('copy-status');

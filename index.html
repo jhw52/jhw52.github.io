@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>王俊华 · 作品集</title>
-  <meta name="description" content="王俊华，广东工业大学人工智能创新班本科生。RAG 本地问答系统、YOLO26 车辆检测与工程实践作品集。">
+  <title>王俊华 · 个人主页</title>
+  <meta name="description" content="王俊华个人主页：广东工业大学人工智能创新班本科生。以竞赛为牵引，以实践促成长——涵盖 RAG 大模型应用、YOLO26 视觉分析、HarmonyOS 开发与算法竞赛。">
   <meta name="theme-color" content="#f5f5f7">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif' font-weight='600'%3EJH%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
@@ -23,257 +23,407 @@
         <span class="nav__bar" aria-hidden="true"></span>
       </button>
       <ul class="nav__links" id="nav-menu">
-        <li><a href="#rag">RAG 问答</a></li>
-        <li><a href="#yolo">YOLO26</a></li>
-        <li><a href="#more">更多作品</a></li>
-        <li><a href="#credentials">履历与荣誉</a></li>
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#rag">代表作</a></li>
+        <li><a href="#more">更多实践</a></li>
+        <li><a href="#achievements">学业与竞赛</a></li>
       </ul>
       <a class="nav__cta" href="#contact">联系</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- 1. Hero — Pure, airy Apple opening (instant first paint) -->
+    <!-- 1. Hero — Identity-first opening (instant first paint, no .reveal) -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__inner">
-        <p class="eyebrow">AI 应用开发 · 大模型方向</p>
+        <p class="eyebrow">广东工业大学 · 人工智能创新班</p>
         <h1 class="display" id="hero-title">王俊华</h1>
-        <p class="subheading hero__sub">广东工业大学 · 人工智能创新班<br>做能离线运行、能用数据检验的小系统。</p>
+        <p class="subheading hero__sub">以竞赛为牵引，以实践促成长。<br>扎根数理与算法，专注大模型应用与工程落地。</p>
         <div class="actions">
-          <a class="btn-pill" href="#rag">浏览作品</a>
+          <a class="btn-pill" href="#about">认识我</a>
           <a class="link-cta" href="https://github.com/jhw52" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">›</span></a>
+        </div>
+
+        <dl class="hero-proof" aria-label="核心概览">
+          <div>
+            <dt>专业前 20%</dt>
+            <dd>GPA 3.40 · 排名 7/35</dd>
+          </div>
+          <div>
+            <dt>2 项国家级算法奖</dt>
+            <dd>蓝桥杯国二 · 码蹄杯国铜</dd>
+          </div>
+          <div>
+            <dt>鸿蒙高级认证</dt>
+            <dd>AI 与跨端工程双线实践</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. About — 30-Second Profile (3 Apple Bento Pillars) -->
+    <section class="section section--compact-top" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">关于我</p>
+          <h2 class="heading-lg" id="about-title">三个关键词认识我</h2>
+          <p class="subheading stage__sub stage__sub--light">本科在读（2023 – 2027），习惯用对照实验和完整代码检验想法。</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card pillar reveal">
+            <p class="label muted">01 · 数理与算法</p>
+            <h3 class="pillar__title">扎实底层功底</h3>
+            <p class="pillar__desc">通过蓝桥杯、码蹄杯与数学竞赛持续打磨算法与建模思维；离散数学 98、Python 数值分析 97、工科数分 96。</p>
+          </article>
+
+          <article class="card pillar reveal">
+            <p class="label muted">02 · AI 应用与视觉</p>
+            <h3 class="pillar__title">能跑也能验证</h3>
+            <p class="pillar__desc">围绕“能落地、可验证、可复盘”完成本地 RAG 问答评测与 YOLO26 轻量化车流检测，以对照数据驱动改进。</p>
+          </article>
+
+          <article class="card pillar reveal">
+            <p class="label muted">03 · 跨端与工程</p>
+            <h3 class="pillar__title">完整交付意识</h3>
+            <p class="pillar__desc">考取华为 HarmonyOS 应用开发者高级认证，覆盖 ArkTS/ArkUI 多页面开发与 C/C++ 数据结构模块化实践。</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 2. Showcase I (Black Stage) — Local RAG -->
+    <!-- 3. Showcase I (Black Stage) — Local RAG with Real UI Screenshots -->
     <section class="stage stage--dark" id="rag" aria-labelledby="rag-title">
       <div class="container">
         <div class="stage__head reveal">
-          <p class="eyebrow eyebrow--dark">NLP 课程设计 · 2026.06</p>
-          <h2 class="heading-lg stage__title" id="rag-title">本地知识库 RAG</h2>
-          <p class="subheading stage__sub">离线部署 · 混合召回 · 71 题对照评测</p>
+          <p class="eyebrow eyebrow--dark">代表作 01 · 2026.06</p>
+          <h2 class="heading-lg stage__title" id="rag-title">RAG 智能增强检索</h2>
+          <p class="subheading stage__sub">本地离线部署 · 混合召回 · 回答可引用可验证</p>
           <div class="actions">
             <button class="btn-pill" type="button" data-project="rag">查看项目详情</button>
             <a class="link-cta link-cta--dark" href="#yolo">下一个作品 <span aria-hidden="true">›</span></a>
           </div>
         </div>
 
-        <!-- Product Stage Visual: Interactive 71-Question Benchmark Showcase -->
-        <div class="showcase-frame showcase-frame--dark reveal" aria-label="RAG 71 题对照评测展示">
+        <div class="showcase-frame showcase-frame--dark reveal" aria-label="RAG 系统实机界面与评测展示">
           <div class="showcase-bar">
-            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="label showcase-bar__title">RAG-app · evaluate.py（71 题对照）</span>
-            <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Ollama 本地运行</span>
+            <div class="showcase-bar__left">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Ollama 本地运行</span>
+            </div>
+
+            <div class="seg-control" role="tablist" aria-label="RAG 展示视图切换">
+              <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-rag-view="qa">问答溯源</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-rag-view="ui">系统界面</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-rag-view="bench">71 题评测</button>
+            </div>
           </div>
 
-          <div class="seg-control" role="tablist" aria-label="评测方案切换">
-            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-rag-mode="norag">非 RAG</button>
-            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-rag-mode="base">基础 RAG</button>
-            <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-rag-mode="opt">优化 Prompt RAG</button>
+          <!-- View 1: Real Q&A Screenshot -->
+          <div class="stage-panel" data-rag-panel="qa">
+            <figure class="stage-media stage-media--light-shot">
+              <img src="assets/rag-qa.webp" width="1356" height="646" alt="RAG 问答界面实拍：输入离线知识库构建步骤问题后，输出结构化结论并展示来源文件名与 chunk_id 引用片段" loading="eager">
+            </figure>
           </div>
 
-          <div class="rag-stage-grid">
-            <div class="rag-metrics">
-              <div class="rag-big-num">
-                <span class="label muted-dark">平均综合得分</span>
-                <strong class="metric-giant" id="rag-score">37.53</strong>
-                <span class="label muted-dark" id="rag-delta">较非 RAG +15.57 · 检索增强主导提升</span>
-              </div>
-              <div class="rag-bars" aria-hidden="true">
-                <div class="bar-row" data-bar-mode="norag">
-                  <span class="label">非 RAG</span>
-                  <span class="bar-track"><span class="bar-fill" style="width: 58.5%"></span></span>
-                  <span class="label bar-val">21.96</span>
-                </div>
-                <div class="bar-row" data-bar-mode="base">
-                  <span class="label">基础 RAG</span>
-                  <span class="bar-track"><span class="bar-fill" style="width: 99.1%"></span></span>
-                  <span class="label bar-val">37.20</span>
-                </div>
-                <div class="bar-row is-active" data-bar-mode="opt">
-                  <span class="label">优化 RAG</span>
-                  <span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span>
-                  <span class="label bar-val">37.53</span>
-                </div>
+          <!-- View 2: Full Streamlit Interface -->
+          <div class="stage-panel" data-rag-panel="ui" hidden>
+            <figure class="stage-media stage-media--light-shot">
+              <img src="assets/rag-ui.webp" width="1347" height="727" alt="RAG 系统完整界面：左侧支持 MD、TXT、PDF、DOCX 上传与 Docsify 在线文档导入，右侧为问答与引用片段面板" loading="lazy">
+            </figure>
+          </div>
+
+          <!-- View 3: Interactive 71-Question Benchmark -->
+          <div class="stage-panel" data-rag-panel="bench" hidden>
+            <div class="bench-subbar">
+              <span class="label muted-dark">71 条多类型测试集（61 库内 + 10 越界）· 规则综合评分对比</span>
+              <div class="seg-control seg-control--compact" role="tablist" aria-label="评测方案切换">
+                <button class="seg-btn" type="button" role="tab" aria-selected="false" data-rag-mode="norag">非 RAG</button>
+                <button class="seg-btn" type="button" role="tab" aria-selected="false" data-rag-mode="base">基础 RAG</button>
+                <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-rag-mode="opt">优化 RAG</button>
               </div>
             </div>
 
-            <div class="rag-preview" aria-live="polite">
-              <p class="label muted-dark" id="rag-mode-tag">模式：qwen3:0.6b + nomic-embed-text + 结构化引用 Prompt</p>
-              <div class="rag-specs">
-                <div>
-                  <span class="label muted-dark">平均响应</span>
-                  <p class="rag-spec-val" id="rag-latency">3.23 s</p>
+            <div class="rag-stage-grid">
+              <div class="rag-metrics">
+                <div class="rag-big-num">
+                  <span class="label muted-dark">平均综合得分</span>
+                  <strong class="metric-giant" id="rag-score">37.53</strong>
+                  <span class="label muted-dark" id="rag-delta">较非 RAG +15.57 · 检索增强主导提升</span>
                 </div>
-                <div>
-                  <span class="label muted-dark">库外拒答</span>
-                  <p class="rag-spec-val" id="rag-refusal">严格拒答</p>
-                </div>
-                <div>
-                  <span class="label muted-dark">引用溯源</span>
-                  <p class="rag-spec-val" id="rag-cite">文件 + chunk_id</p>
+                <div class="rag-bars" aria-hidden="true">
+                  <div class="bar-row" data-bar-mode="norag">
+                    <span class="label">非 RAG</span>
+                    <span class="bar-track"><span class="bar-fill" style="width: 58.5%"></span></span>
+                    <span class="label bar-val">21.96</span>
+                  </div>
+                  <div class="bar-row" data-bar-mode="base">
+                    <span class="label">基础 RAG</span>
+                    <span class="bar-track"><span class="bar-fill" style="width: 99.1%"></span></span>
+                    <span class="label bar-val">37.20</span>
+                  </div>
+                  <div class="bar-row is-active" data-bar-mode="opt">
+                    <span class="label">优化 RAG</span>
+                    <span class="bar-track"><span class="bar-fill" style="width: 100%"></span></span>
+                    <span class="label bar-val">37.53</span>
+                  </div>
                 </div>
               </div>
-              <p class="rag-note" id="rag-note">结构化结论 + 分点依据，内置双层容错降级与时间戳指针原子切换。</p>
+
+              <div class="rag-preview" aria-live="polite">
+                <p class="label muted-dark" id="rag-mode-tag">模式：qwen3:0.6b + nomic-embed-text + 结构化引用 Prompt</p>
+                <div class="rag-specs">
+                  <div>
+                    <span class="label muted-dark">平均响应</span>
+                    <p class="rag-spec-val" id="rag-latency">3.23 s</p>
+                  </div>
+                  <div>
+                    <span class="label muted-dark">库外拒答</span>
+                    <p class="rag-spec-val" id="rag-refusal">严格拒答</p>
+                  </div>
+                  <div>
+                    <span class="label muted-dark">引用溯源</span>
+                    <p class="rag-spec-val" id="rag-cite">文件 + chunk_id</p>
+                  </div>
+                </div>
+                <p class="rag-note" id="rag-note">要求输出“结论 + 分点依据 + 来源”，内置双层容错降级与时间戳指针原子切换。</p>
+              </div>
             </div>
           </div>
+
+          <dl class="stage-specs stage-specs--dark" aria-label="RAG 核心指标">
+            <div>
+              <dt>21.96 → 37.53</dt>
+              <dd>71 题对照综合均分</dd>
+            </div>
+            <div>
+              <dt>3.23 s</dt>
+              <dd>本地平均问答耗时</dd>
+            </div>
+            <div>
+              <dt>文件 + chunk_id</dt>
+              <dd>混合召回与片段溯源</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- 3. Showcase II (Light Canvas) — YOLO26 -->
+    <!-- 4. Showcase II (Light Canvas) — YOLO26 with Real Gradio Screenshots -->
     <section class="section" id="yolo" aria-labelledby="yolo-title">
       <div class="container">
         <div class="stage__head reveal">
-          <p class="eyebrow">人工智能项目实战 · 2026.05</p>
-          <h2 class="heading-lg" id="yolo-title">YOLO26 车辆检测</h2>
-          <p class="subheading stage__sub stage__sub--light">HWD 小波下采样 · EigenCAM 可视化 · 实时统计 Demo</p>
+          <p class="eyebrow">代表作 02 · 2026.05</p>
+          <h2 class="heading-lg" id="yolo-title">YOLO26 车流视觉分析</h2>
+          <p class="subheading stage__sub stage__sub--light">HWD 主干轻量化 · EigenCAM 热力图 · 实时车流统计</p>
           <div class="actions">
             <button class="btn-pill" type="button" data-project="yolo">查看项目详情</button>
-            <a class="link-cta" href="#more">更多作品 <span aria-hidden="true">›</span></a>
+            <a class="link-cta" href="#more">更多实践 <span aria-hidden="true">›</span></a>
           </div>
         </div>
 
-        <!-- Product Stage Visual: Model Compression & Pipeline Showcase -->
-        <div class="showcase-frame showcase-frame--light reveal" aria-label="YOLO26 轻量化对比展示">
+        <div class="showcase-frame showcase-frame--light reveal" aria-label="YOLO26 车流检测实机展示与轻量化对比">
           <div class="yolo-switch-row">
-            <span class="label muted">2,298 张公开车辆数据集 · 100 Epochs · ONNX opset 12</span>
-            <div class="seg-control seg-control--light" role="tablist" aria-label="模型版本切换">
-              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-yolo-mode="base">Baseline</button>
-              <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-yolo-mode="hwd">YOLO26-HWD</button>
+            <span class="label muted">2,298 张公开车辆数据集 · 100 Epochs · 实时统计：car 9 / truck 2</span>
+            <div class="seg-control seg-control--light" role="tablist" aria-label="YOLO26 展示视图切换">
+              <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-yolo-view="detect">实时检测</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-yolo-view="ui">完整界面</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-yolo-view="metrics">轻量化对比</button>
             </div>
           </div>
 
-          <div class="yolo-grid" aria-live="polite">
-            <div class="yolo-card-inner">
-              <span class="label muted">参数量 Parameters</span>
-              <strong class="metric-giant metric-giant--light" id="yolo-params">2.22M</strong>
-              <span class="label yolo-badge" id="yolo-params-diff">相比基线 2.57M 降低 13.6%</span>
+          <!-- View 1: Real Detection Frame -->
+          <div class="stage-panel" data-yolo-panel="detect">
+            <figure class="stage-media">
+              <img src="assets/yolo-detect.webp" width="1037" height="524" alt="YOLO26 实时车辆检测监控画面：准确框选道路上的多辆轿车与卡车并标注置信度" loading="lazy">
+            </figure>
+          </div>
+
+          <!-- View 2: Full Gradio Control UI -->
+          <div class="stage-panel" data-yolo-panel="ui" hidden>
+            <figure class="stage-media stage-media--tall">
+              <img src="assets/yolo-gradio.webp" width="1360" height="1237" alt="YOLO26 Gradio 完整交互界面：左侧支持权重加载、置信度阈值与类别过滤及 Excel 导出，右侧展示实时统计 car 9、truck 2 与监控画面" loading="lazy">
+            </figure>
+          </div>
+
+          <!-- View 3: Interactive Baseline vs HWD Comparison -->
+          <div class="stage-panel" data-yolo-panel="metrics" hidden>
+            <div class="bench-subbar bench-subbar--light">
+              <span class="label muted">将 HWD 小波下采样替换主干 P3 / P4 / P5 步长卷积</span>
+              <div class="seg-control seg-control--light seg-control--compact" role="tablist" aria-label="模型版本切换">
+                <button class="seg-btn" type="button" role="tab" aria-selected="false" data-yolo-mode="base">Baseline</button>
+                <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-yolo-mode="hwd">YOLO26-HWD</button>
+              </div>
             </div>
-            <div class="yolo-card-inner">
-              <span class="label muted">计算量 Computation</span>
-              <strong class="metric-giant metric-giant--light" id="yolo-flops">5.0 <span class="metric-unit">GFLOPs</span></strong>
-              <span class="label yolo-badge" id="yolo-flops-diff">相比基线 6.1 GFLOPs 降低 18.0%</span>
+
+            <div class="yolo-grid" aria-live="polite">
+              <div class="yolo-card-inner">
+                <span class="label muted">参数量 Parameters</span>
+                <strong class="metric-giant metric-giant--light" id="yolo-params">2.22M</strong>
+                <span class="label yolo-badge" id="yolo-params-diff">相比基线 2.57M 降低 13.6%</span>
+              </div>
+              <div class="yolo-card-inner">
+                <span class="label muted">计算量 Computation</span>
+                <strong class="metric-giant metric-giant--light" id="yolo-flops">5.0 <span class="metric-unit">GFLOPs</span></strong>
+                <span class="label yolo-badge" id="yolo-flops-diff">相比基线 6.1 GFLOPs 降低 18.0%</span>
+              </div>
+            </div>
+
+            <div class="pipeline-strip" aria-label="实现环节">
+              <div class="pipeline-step">
+                <span class="label muted">01</span>
+                <p>HWD 替换 P3/P4/P5</p>
+              </div>
+              <div class="pipeline-step">
+                <span class="label muted">02</span>
+                <p>云端训练 &amp; ONNX 导出</p>
+              </div>
+              <div class="pipeline-step">
+                <span class="label muted">03</span>
+                <p>EigenCAM 特征热力图</p>
+              </div>
+              <div class="pipeline-step">
+                <span class="label muted">04</span>
+                <p>Gradio 视频流 &amp; Excel</p>
+              </div>
             </div>
           </div>
 
-          <div class="pipeline-strip" aria-label="实现环节">
-            <div class="pipeline-step">
-              <span class="label muted">01</span>
-              <p>HWD 替换 P3/P4/P5</p>
+          <dl class="stage-specs" aria-label="YOLO26 核心指标">
+            <div>
+              <dt>2.22M</dt>
+              <dd>参数量较基线降低 13.6%</dd>
             </div>
-            <div class="pipeline-step">
-              <span class="label muted">02</span>
-              <p>云端训练 &amp; ONNX 导出</p>
+            <div>
+              <dt>5.0 GFLOPs</dt>
+              <dd>计算量较基线降低 18.0%</dd>
             </div>
-            <div class="pipeline-step">
-              <span class="label muted">03</span>
-              <p>EigenCAM 特征热力图</p>
+            <div>
+              <dt>ONNX + Gradio</dt>
+              <dd>实时检测与报表导出</dd>
             </div>
-            <div class="pipeline-step">
-              <span class="label muted">04</span>
-              <p>Gradio 视频流 &amp; Excel</p>
-            </div>
-          </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- 4. More Works — Apple Product Cards (exact design.md spec: 24px card, 192px media 18px radius) -->
+    <!-- 5. More Practice — Apple Product Cards (exact 24px card + 192px square 18px media) -->
     <section class="section section--compact-top" id="more" aria-labelledby="more-title">
       <div class="container">
         <div class="section-head reveal">
-          <h2 class="heading" id="more-title">更多实践</h2>
+          <p class="eyebrow">更多实践</p>
+          <h2 class="heading" id="more-title">跨端开发与数据结构工程</h2>
         </div>
 
         <div class="grid grid--2">
-          <!-- Product Card 1 -->
           <article class="product-card reveal">
             <div class="product-media" aria-hidden="true">
               <div class="media-tile">
-                <span class="media-tile__tag">探索中</span>
-                <span class="media-tile__glyph">Agent</span>
-                <span class="media-tile__sub">LangGraph · LoRA</span>
+                <span class="media-tile__tag">华为高级认证</span>
+                <span class="media-tile__glyph">ArkTS</span>
+                <span class="media-tile__sub">HarmonyOS · ArkUI</span>
               </div>
             </div>
-            <h3 class="product-card__title">AI Agent 与微调</h3>
-            <p class="product-card__desc">个人学习项目 · 状态图工作流与指令微调配置</p>
-            <button class="link-cta link-cta--btn" type="button" data-project="agent">了解详情 <span aria-hidden="true">›</span></button>
+            <h3 class="product-card__title">HarmonyOS 应用开发</h3>
+            <p class="product-card__desc">独立完成 3 个页面布局与业务逻辑，取得华为鸿蒙应用开发者高级认证。</p>
+            <button class="link-cta link-cta--btn" type="button" data-project="harmony">查看详情 <span aria-hidden="true">›</span></button>
           </article>
 
-          <!-- Product Card 2 -->
           <article class="product-card reveal">
             <div class="product-media" aria-hidden="true">
               <div class="media-tile">
-                <span class="media-tile__tag">C 语言</span>
-                <span class="media-tile__glyph">CLI</span>
-                <span class="media-tile__sub">单链表 · 文件读写</span>
+                <span class="media-tile__tag">C / C++</span>
+                <span class="media-tile__glyph">List</span>
+                <span class="media-tile__sub">链表 · 归并 / 选择排序</span>
               </div>
             </div>
-            <h3 class="product-card__title">英语成绩管理系统</h3>
-            <p class="product-card__desc">程序设计课程设计 · 教师与学生双端成绩管理</p>
-            <button class="link-cta link-cta--btn" type="button" data-project="c-sys">了解详情 <span aria-hidden="true">›</span></button>
+            <h3 class="product-card__title">数据管理与排序系统</h3>
+            <p class="product-card__desc">基于链表与模块化分层实现双端成绩管理、高效排序及文件持久化，夯实底层内存与调试能力。</p>
+            <button class="link-cta link-cta--btn" type="button" data-project="cpp">查看详情 <span aria-hidden="true">›</span></button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. Credentials & Honors — Scannable numbers + clean table -->
-    <section class="section" id="credentials" aria-labelledby="cred-title">
+    <!-- 6. Academics & Competitions — Full Verified Profile -->
+    <section class="section" id="achievements" aria-labelledby="ach-title">
       <div class="container">
         <div class="section-head reveal">
-          <h2 class="heading-lg" id="cred-title">履历与荣誉</h2>
-          <p class="subheading stage__sub stage__sub--light">广东工业大学 · 人工智能创新班 · 2023 – 2027</p>
+          <p class="eyebrow">学业与竞赛</p>
+          <h2 class="heading-lg" id="ach-title">用稳定积累打牢专业底座</h2>
+          <p class="subheading stage__sub stage__sub--light">广东工业大学 · 计算机学院 · 人工智能（创新班）</p>
         </div>
 
-        <div class="grid grid--3 reveal">
+        <div class="grid grid--4 reveal">
+          <div class="card stat">
+            <p class="stat__value">3.40</p>
+            <p class="stat__label">GPA（均分 83.95）</p>
+          </div>
           <div class="card stat">
             <p class="stat__value">7<span class="stat__unit">/35</span></p>
             <p class="stat__label">专业排名（前 20%）</p>
           </div>
           <div class="card stat">
-            <p class="stat__value">3<span class="stat__unit">次</span></p>
-            <p class="stat__label">优秀学生奖学金</p>
+            <p class="stat__value">90<span class="stat__unit">+</span></p>
+            <p class="stat__label">课设与实验均分</p>
           </div>
           <div class="card stat">
-            <p class="stat__value">90<span class="stat__unit">+</span></p>
-            <p class="stat__label">课程设计及实验均分</p>
+            <p class="stat__value">453</p>
+            <p class="stat__label">CET-4 · 连续获奖学金</p>
           </div>
         </div>
 
-        <div class="card honors-card reveal">
-          <ol class="honors-list" aria-label="竞赛获奖">
-            <li><span class="honors-date">2025.12</span><span class="honors-name">第十七届全国大学生数学竞赛</span><span class="honors-level">省赛一等奖</span></li>
-            <li><span class="honors-date">2025.09</span><span class="honors-name">第七届码蹄杯程序设计大赛</span><span class="honors-level is-nat">国赛铜奖</span></li>
-            <li><span class="honors-date">2025.06</span><span class="honors-name">第十六届蓝桥杯软件和信息技术大赛</span><span class="honors-level is-nat">国赛二等奖</span></li>
-            <li><span class="honors-date">2024.12</span><span class="honors-name">第十六届全国大学生数学竞赛</span><span class="honors-level">省赛一等奖</span></li>
-            <li><span class="honors-date">2024.12</span><span class="honors-name">大学生数学建模竞赛</span><span class="honors-level">省赛三等奖</span></li>
-            <li><span class="honors-date">2024.04</span><span class="honors-name">第十五届蓝桥杯软件和信息技术大赛</span><span class="honors-level">省赛一等奖</span></li>
-          </ol>
+        <!-- Core Courses Highlight -->
+        <div class="card courses-card reveal" aria-labelledby="courses-label">
+          <div class="card-subhead">
+            <h3 class="card-subhead__title" id="courses-label">核心专业与数理课程</h3>
+            <span class="label muted">优秀学生一等奖学金（2025）· 二等奖学金（2024）</span>
+          </div>
+          <ul class="course-grid">
+            <li><span>离散数学</span><strong>98</strong></li>
+            <li><span>Python 数值分析</span><strong>97</strong></li>
+            <li><span>工科数学分析</span><strong>96</strong></li>
+            <li><span>数据结构课设</span><strong>95</strong></li>
+            <li><span>操作系统课设</span><strong>95</strong></li>
+            <li><span>程序设计</span><strong>91</strong></li>
+            <li><span>大数据技术基础</span><strong>90</strong></li>
+            <li><span>知识工程与图谱</span><strong>89</strong></li>
+          </ul>
         </div>
 
-        <ul class="stack-bar reveal" aria-label="核心技术栈">
-          <li>Python</li>
-          <li>C / C++</li>
-          <li>PyTorch</li>
-          <li>LangChain</li>
-          <li>ChromaDB</li>
-          <li>Ollama</li>
-          <li>YOLO / ONNX</li>
-          <li>Streamlit / Gradio</li>
-          <li>Linux / Git</li>
-          <li>鸿蒙高级开发者认证</li>
-        </ul>
+        <!-- Filterable Competitions & Certifications -->
+        <div class="card honors-card reveal" aria-labelledby="honors-label">
+          <div class="card-subhead honors-head">
+            <h3 class="card-subhead__title" id="honors-label">竞赛荣誉与认证</h3>
+            <div class="seg-control seg-control--light seg-control--compact" role="tablist" aria-label="荣誉级别筛选">
+              <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-honor-filter="all">全部</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-honor-filter="nat">国家级</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-honor-filter="prov">省级</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-honor-filter="cert">校级与认证</button>
+            </div>
+          </div>
+
+          <ol class="honors-list" id="honors-list" aria-label="竞赛与认证列表">
+            <li data-cat="cert"><span class="honors-date">2026.07</span><span class="honors-name">华为 HarmonyOS 应用开发者高级认证</span><span class="honors-level is-nat">专业认证</span></li>
+            <li data-cat="cert"><span class="honors-date">2026.05</span><span class="honors-name">人工智能项目实战训练（30 学时）</span><span class="honors-level">考核结业</span></li>
+            <li data-cat="prov"><span class="honors-date">2025.12</span><span class="honors-name">第十七届全国大学生数学竞赛（非数学 A 类）</span><span class="honors-level">省赛一等奖</span></li>
+            <li data-cat="nat"><span class="honors-date">2025.09</span><span class="honors-name">第七届码蹄杯全国大学生程序设计大赛</span><span class="honors-level is-nat">国赛铜奖</span></li>
+            <li data-cat="nat"><span class="honors-date">2025.06</span><span class="honors-name">第十六届蓝桥杯软件和信息技术大赛（C/C++ B 组）</span><span class="honors-level is-nat">国赛二等奖</span></li>
+            <li data-cat="prov"><span class="honors-date">2024.12</span><span class="honors-name">第十六届全国大学生数学竞赛</span><span class="honors-level">省赛一等奖</span></li>
+            <li data-cat="prov"><span class="honors-date">2024.12</span><span class="honors-name">全国大学生数学建模竞赛（广东赛区）</span><span class="honors-level">省赛三等奖</span></li>
+            <li data-cat="cert"><span class="honors-date">2024.06</span><span class="honors-name">第四届“创享社杯”新生程序设计大赛</span><span class="honors-level">校级二等奖</span></li>
+            <li data-cat="prov"><span class="honors-date">2024.04</span><span class="honors-name">第十五届蓝桥杯软件和信息技术大赛（C/C++ B 组）</span><span class="honors-level">省赛一等奖</span></li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <!-- 6. Contact — Closing Black Stage -->
+    <!-- 7. Closing Black Stage — Open & Welcoming Contact -->
     <section class="stage stage--dark stage--contact" id="contact" aria-labelledby="contact-title">
       <div class="container stage__head reveal">
-        <p class="eyebrow eyebrow--dark">实习意向 · 每周 4–5 天 · 3–6 个月</p>
+        <p class="eyebrow eyebrow--dark">开放交流 · 广东广州</p>
         <h2 class="heading-lg stage__title" id="contact-title">保持联系</h2>
-        <p class="subheading stage__sub">寻找 AI 应用开发 / 大模型开发实习机会。</p>
+        <p class="subheading stage__sub">欢迎交流技术、算法与大模型应用，也期待科研协作、项目合作与实践机会。</p>
         <div class="actions">
           <a class="btn-pill" href="mailto:3380317328@qq.com">发送邮件</a>
           <a class="link-cta link-cta--dark" href="https://github.com/jhw52" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">›</span></a>
@@ -290,12 +440,12 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="label muted">© 2026 王俊华 · 广州</p>
+      <p class="label muted">© 2026 王俊华 · 广东工业大学人工智能创新班</p>
       <a class="label footer__top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
-  <!-- Apple-style Detail Sheet Modal (STAR details on demand) -->
+  <!-- Apple-style Detail Sheet Modal (Structured details on demand) -->
   <dialog class="sheet" id="project-sheet" aria-labelledby="sheet-title">
     <div class="sheet__inner">
       <div class="sheet__top">

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Apple Style Portfolio — Strict Implementation of StyleKit apple-style
+   Apple Style Personal Homepage — Strict Implementation of StyleKit apple-style
    Canvas: #f5f5f7 | Card: #ffffff | Stage: #000000 | Accent: #0071e3
    Motion: 500ms cubic-bezier(0.25, 0.1, 0.25, 1)
    ========================================================================== */
@@ -38,13 +38,13 @@
   --tracking-heading: -0.015em;
 
   --text-subheading: clamp(19px, 2.2vw, 24px);
-  --leading-subheading: 1.3;
+  --leading-subheading: 1.35;
 
   --text-body-lg: 17px;
   --leading-body-lg: 1.55;
 
   --text-body: 14px;
-  --leading-body: 1.5;
+  --leading-body: 1.55;
 
   --text-label: 12px;
   --leading-label: 1.4;
@@ -66,7 +66,7 @@
   --card-padding: 32px;
   --element-gap: 24px;
 
-  /* Radii (strictly 3-4 spec tiers) */
+  /* Radii (strictly spec tiers) */
   --radius-cards: 24px;
   --radius-buttons: 999px;
   --radius-inputs: 12px;
@@ -106,13 +106,19 @@ body {
   overflow-x: clip;
 }
 
-h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
+h1, h2, h3, h4, p, ul, ol, dl, dt, dd, figure {
   margin: 0;
 }
 
 ul, ol {
   padding: 0;
   list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 a {
@@ -127,6 +133,10 @@ button {
   border: 0;
   padding: 0;
   cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 :focus-visible {
@@ -351,7 +361,7 @@ button {
   font-size: var(--text-body-lg);
   font-weight: 500;
   color: var(--color-system-blue);
-  transition: opacity var(--dur-apple) var(--ease-apple), transform var(--dur-apple) var(--ease-apple);
+  transition: opacity var(--dur-apple) var(--ease-apple);
 }
 
 .link-cta:hover {
@@ -368,10 +378,10 @@ button {
 }
 
 /* ==========================================================================
-   Hero — Generous whitespace (> 50% canvas breathing)
+   Hero — Identity-First Opening & 3-Second Proof Bar
    ========================================================================== */
 .hero {
-  min-height: clamp(540px, calc(100svh - 48px), 820px);
+  min-height: clamp(560px, calc(100svh - 48px), 840px);
   display: grid;
   place-items: center;
   text-align: center;
@@ -379,13 +389,35 @@ button {
 }
 
 .hero__inner {
-  max-width: 780px;
+  max-width: 820px;
 }
 
 .hero__sub {
   margin-top: var(--spacing-24);
   color: var(--color-muted);
   font-weight: 400;
+}
+
+.hero-proof {
+  margin-top: var(--spacing-64);
+  padding-top: var(--spacing-32);
+  border-top: 1px solid var(--color-hairline);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-24);
+}
+
+.hero-proof dt {
+  font-size: var(--text-body-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-apple-black);
+}
+
+.hero-proof dd {
+  margin-top: 4px;
+  font-size: var(--text-body);
+  color: var(--color-muted);
 }
 
 /* ==========================================================================
@@ -401,6 +433,8 @@ button {
 
 .section-head {
   text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
   margin-bottom: var(--spacing-64);
 }
 
@@ -412,7 +446,7 @@ button {
 
 .stage__head {
   text-align: center;
-  max-width: 720px;
+  max-width: 740px;
   margin-inline: auto;
   margin-bottom: var(--spacing-64);
 }
@@ -432,7 +466,30 @@ button {
 }
 
 /* ==========================================================================
-   Showcase Product Frames (18px product-media inside 24px surface)
+   About Pillar Cards (3-Column Apple Bento)
+   ========================================================================== */
+.pillar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.pillar__title {
+  font-size: var(--text-subheading);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-apple-black);
+}
+
+.pillar__desc {
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+/* ==========================================================================
+   Showcase Product Frames (Real UI Screenshots + Interactive Benchmarks)
    ========================================================================== */
 .showcase-frame {
   border-radius: var(--radius-cards);
@@ -465,6 +522,12 @@ button {
   border-bottom: 1px solid var(--color-hairline-dark);
 }
 
+.showcase-bar__left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
 .window-dots {
   display: inline-flex;
   gap: 8px;
@@ -475,10 +538,6 @@ button {
   height: 10px;
   border-radius: var(--radius-buttons);
   background: rgba(255, 255, 255, 0.2);
-}
-
-.showcase-bar__title {
-  color: var(--color-muted-dark);
 }
 
 .status-pill {
@@ -502,18 +561,16 @@ button {
   flex-wrap: wrap;
   gap: 4px;
   padding: 4px;
-  margin-top: var(--spacing-24);
   border-radius: var(--radius-inputs);
   background: rgba(255, 255, 255, 0.08);
 }
 
 .seg-control--light {
-  margin-top: 0;
   background: var(--color-apple-grey);
 }
 
 .seg-btn {
-  padding: 8px 16px;
+  padding: 7px 14px;
   border-radius: 9px;
   font-size: var(--text-body);
   font-weight: 500;
@@ -536,9 +593,93 @@ button {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
-/* RAG Stage Grid */
+.seg-control--compact .seg-btn {
+  padding: 6px 12px;
+  font-size: var(--text-label);
+}
+
+/* Product Screenshot Stage (18px product-media radius) */
+.stage-panel {
+  margin-top: var(--spacing-24);
+}
+
+.stage-media {
+  border-radius: var(--radius-product-media);
+  overflow: hidden;
+  background: var(--color-apple-grey);
+  border: 1px solid var(--color-hairline);
+}
+
+.stage-media--light-shot {
+  background: var(--color-card-white);
+  border-color: var(--color-hairline-dark);
+}
+
+.stage-media img {
+  width: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-apple) var(--ease-apple);
+}
+
+.stage-media--tall {
+  background: var(--color-card-white);
+  display: grid;
+  place-items: center;
+}
+
+.stage-media--tall img {
+  max-height: 620px;
+  width: auto;
+  object-fit: contain;
+}
+
+.stage-specs {
+  margin-top: var(--spacing-24);
+  padding-top: var(--spacing-24);
+  border-top: 1px solid var(--color-hairline);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-24);
+}
+
+.stage-specs dt {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-apple-black);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-specs dd {
+  margin-top: 4px;
+  font-size: var(--text-body);
+  color: var(--color-muted);
+}
+
+.stage-specs--dark {
+  border-top-color: var(--color-hairline-dark);
+}
+
+.stage-specs--dark dt {
+  color: var(--color-card-white);
+}
+
+.stage-specs--dark dd {
+  color: var(--color-muted-dark);
+}
+
+/* Interactive Benchmark Subbar */
+.bench-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  margin-bottom: var(--spacing-24);
+}
+
+/* RAG Benchmark Grid */
 .rag-stage-grid {
-  margin-top: var(--spacing-32);
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   gap: var(--spacing-32);
@@ -666,7 +807,6 @@ button {
 }
 
 .yolo-grid {
-  margin-top: var(--spacing-32);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-24);
@@ -718,6 +858,10 @@ button {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .card {
   background: var(--color-card-white);
   border-radius: var(--radius-cards);
@@ -731,7 +875,7 @@ button {
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Apple Product Card (exact design.md spec) */
+/* Apple Product Card (exact design.md spec: 24px card, 192px media 18px radius) */
 .product-card {
   background: var(--color-card-white);
   border-radius: var(--radius-cards);
@@ -779,7 +923,7 @@ button {
 }
 
 .media-tile__glyph {
-  font-size: 40px;
+  font-size: 38px;
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -794,7 +938,7 @@ button {
 .product-card__title {
   font-size: var(--text-subheading);
   font-weight: 600;
-  line-height: var(--leading-subheading);
+  line-height: 1.3;
   color: var(--color-text);
 }
 
@@ -803,18 +947,18 @@ button {
   font-size: var(--text-body);
   line-height: var(--leading-body);
   color: var(--color-muted);
-  max-width: 320px;
+  max-width: 340px;
 }
 
 /* ==========================================================================
-   Stats, Honors & Stack Bar
+   Stats, Core Courses & Filterable Honors
    ========================================================================== */
 .stat {
   text-align: center;
 }
 
 .stat__value {
-  font-size: var(--text-heading-lg);
+  font-size: clamp(32px, 4vw, 44px);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -823,7 +967,7 @@ button {
 }
 
 .stat__unit {
-  font-size: var(--text-subheading);
+  font-size: 20px;
   font-weight: 500;
   color: var(--color-muted);
   margin-left: 2px;
@@ -835,9 +979,63 @@ button {
   color: var(--color-muted);
 }
 
+.courses-card,
 .honors-card {
   margin-top: var(--spacing-24);
-  padding-block: var(--spacing-16);
+}
+
+.card-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  padding-bottom: var(--spacing-24);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.card-subhead__title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-apple-black);
+}
+
+.course-grid {
+  margin-top: var(--spacing-24);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-16);
+}
+
+.course-grid li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-inputs);
+  background: var(--color-apple-grey);
+  font-size: var(--text-body);
+}
+
+.course-grid span {
+  color: var(--color-text);
+}
+
+.course-grid strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-apple-black);
+  font-variant-numeric: tabular-nums;
+}
+
+.honors-card {
+  padding-bottom: var(--spacing-16);
+}
+
+.honors-head {
+  padding-bottom: var(--spacing-16);
 }
 
 .honors-list li {
@@ -850,6 +1048,7 @@ button {
   font-size: var(--text-body);
 }
 
+.honors-list li.is-last-visible,
 .honors-list li:last-child {
   border-bottom: 0;
 }
@@ -872,25 +1071,6 @@ button {
 .honors-level.is-nat {
   color: var(--color-apple-black);
   font-weight: 600;
-}
-
-.stack-bar {
-  max-width: 720px;
-  margin-inline: auto;
-  margin-top: var(--spacing-32);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.stack-bar li {
-  padding: 8px 16px;
-  border-radius: var(--radius-buttons);
-  background: var(--color-card-white);
-  box-shadow: var(--shadow-card);
-  font-size: var(--text-body);
-  color: var(--color-text);
 }
 
 /* ==========================================================================
@@ -940,6 +1120,7 @@ button {
 
 .footer__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-16);
@@ -1030,7 +1211,7 @@ button {
 
 .sheet__star-row {
   display: grid;
-  grid-template-columns: 72px 1fr;
+  grid-template-columns: 64px 1fr;
   gap: var(--spacing-16);
   padding-block: 16px;
   border-bottom: 1px solid var(--color-hairline);
@@ -1054,26 +1235,32 @@ button {
 }
 
 /* ==========================================================================
-   Scroll Reveal (500ms ease-apple)
+   Scroll Reveal (500ms ease-apple — only below-the-fold items animate in)
    ========================================================================== */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(20px);
+.reveal {
   transition: opacity var(--dur-apple) var(--ease-apple), transform var(--dur-apple) var(--ease-apple);
 }
 
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.reveal.reveal--pending {
+  opacity: 0;
+  transform: translateY(20px);
 }
 
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   :root {
     --section-gap: 88px;
     --card-padding: 24px;
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .rag-stage-grid,
@@ -1125,7 +1312,17 @@ button {
     font-size: 16px;
   }
 
+  .hero-proof,
+  .stage-specs {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-16);
+  }
+
   .rag-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .course-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1156,7 +1353,7 @@ button {
     animation-duration: 0.01ms !important;
   }
 
-  .js .reveal {
+  .reveal.reveal--pending {
     opacity: 1;
     transform: none;
   }
