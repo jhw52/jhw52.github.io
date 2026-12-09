@@ -346,4 +346,17 @@
       }
     });
   }
+
+  /* ------------------------------------------------------------------------
+     9. Floating Back-to-Top Button
+     ------------------------------------------------------------------------ */
+  const backTopBtn = document.getElementById('back-top-btn');
+  if (backTopBtn) {
+    backTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? 'auto' : 'smooth'
+      });
+    });
+  }
 })();

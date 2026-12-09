@@ -1135,6 +1135,45 @@ button {
   color: var(--color-text);
 }
 
+/* Floating Back-to-Top Pill (Frosted Apple Vibrancy, always clickable) */
+.back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: var(--radius-buttons);
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--color-apple-black);
+  transition:
+    background-color var(--dur-apple) var(--ease-apple),
+    transform var(--dur-apple) var(--ease-apple),
+    box-shadow var(--dur-apple) var(--ease-apple);
+}
+
+.back-top:hover {
+  background: var(--color-card-white);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.back-top:active {
+  transform: scale(0.96);
+}
+
+.back-top__arrow {
+  line-height: 1;
+}
+
 /* ==========================================================================
    Detail Sheet Modal (<dialog>)
    ========================================================================== */
@@ -1338,6 +1377,12 @@ button {
   .sheet__star-row {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .back-top {
+    right: 16px;
+    bottom: 16px;
+    padding: 10px 14px;
   }
 }
 
